@@ -1,4 +1,4 @@
-package com.smsgatewayapp
+package com.smsgateway.app
 
 import android.app.Application
 import android.content.res.Configuration
