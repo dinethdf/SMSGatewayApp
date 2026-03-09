@@ -1,7 +1,32 @@
 {
   "expo": {
     "name": "SMSGatewayApp",
-    "slug": "SMSGatewayApp",
-    "version": "1.0.0"
+    "slug": "sms-gateway-app",
+    "version": "1.0.0",
+    "android": {
+      "package": "com.smsgateway.app",
+      "permissions": [
+        "SEND_SMS",
+        "READ_SMS",
+        "RECEIVE_SMS",
+        "RECEIVE_BOOT_COMPLETED",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_DATA_SYNC",
+        "WAKE_LOCK",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png"
+        }
+      ],
+      "expo-background-fetch",
+      "expo-task-manager"
+    ]
   }
 }
