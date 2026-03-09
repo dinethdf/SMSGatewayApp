@@ -1,14 +1,22 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../storage/AsyncStorageWrapper';
 import axios from 'axios';
 import { StorageKeys } from '../storage/StorageKeys';
+import { Config } from '../config/config';
 
 const AuthService = {
     login: async (email, password) => {
         try {
-            const serverUrl = await AsyncStorage.getItem(StorageKeys.SERVER_URL);
+            let serverUrl = await AsyncStorage.getItem(StorageKeys.SERVER_URL);
+
+            // Fallback to default config if nothing is saved in storage
+            if (!serverUrl) {
+                serverUrl = Config.DEFAULT_SERVER_URL;
+            }
+
             if (!serverUrl) {
                 return { success: false, error: 'Server URL not configured' };
             }
+
             const response = await axios.post(`${serverUrl}/api/auth/login`, {
                 email,
                 password

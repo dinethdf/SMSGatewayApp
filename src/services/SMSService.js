@@ -1,6 +1,6 @@
 import { PermissionsAndroid } from 'react-native';
 import * as SMS from 'expo-sms';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../storage/AsyncStorageWrapper';
 import { StorageKeys } from '../storage/StorageKeys';
 
 const SMSService = {

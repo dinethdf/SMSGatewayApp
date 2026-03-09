@@ -3,7 +3,7 @@ import { View, Text, TextInput, StyleSheet, TouchableOpacity, ActivityIndicator,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AuthService from '../services/AuthService';
 import LoadingButton from '../components/LoadingButton';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../storage/AsyncStorageWrapper';
 import { StorageKeys } from '../storage/StorageKeys';
 
 const LoginScreen = ({ navigation }) => {

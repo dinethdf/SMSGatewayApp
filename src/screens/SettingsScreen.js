@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, StyleSheet, Alert, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../storage/AsyncStorageWrapper';
 import { StorageKeys } from '../storage/StorageKeys';
 import LoadingButton from '../components/LoadingButton';
 import AuthService from '../services/AuthService';

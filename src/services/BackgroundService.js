@@ -1,6 +1,6 @@
 import * as BackgroundFetch from 'expo-background-fetch';
 import * as TaskManager from 'expo-task-manager';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import AsyncStorage from '../storage/AsyncStorageWrapper';
 import { StorageKeys } from '../storage/StorageKeys';
 import { Config } from '../config/config';
 import SocketService from './SocketService';
@@ -68,7 +68,13 @@ const BackgroundService = {
     },
 
     connectSocket: async () => {
-        const serverUrl = await AsyncStorage.getItem(StorageKeys.SERVER_URL);
+        let serverUrl = await AsyncStorage.getItem(StorageKeys.SERVER_URL);
+
+        // Fallback to default config if nothing is saved in storage
+        if (!serverUrl) {
+            serverUrl = Config.DEFAULT_SERVER_URL;
+        }
+
         const token = await AsyncStorage.getItem(StorageKeys.TOKEN);
         const customerId = await AsyncStorage.getItem(StorageKeys.CUSTOMER_ID);
 
